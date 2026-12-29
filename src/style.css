@@ -1,0 +1,27 @@
+:root { font: 600 15px/1.35 system-ui, sans-serif; color: rgb(255 255 255 / .92); --amber: #ffc04a; --edge: max(16px, env(safe-area-inset-left)); --base: max(16px, env(safe-area-inset-bottom)) }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent }
+html, body { height: 100%; overflow: hidden; background: #8c9a92; overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block }
+#hud, #intro { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 3px rgb(0 0 0 / .65), 0 0 18px rgb(0 0 0 / .35) }
+.num { font-variant-numeric: tabular-nums } .soft { opacity: .8; font-weight: 500 }
+.top { position: absolute; top: max(14px, env(safe-area-inset-top)); max-width: 56% } .left { left: var(--edge) } .right { right: max(16px, env(safe-area-inset-right)); text-align: right; max-width: 40% }
+#money { font-size: 1.35rem; color: var(--amber) }
+.gauge { position: absolute; left: var(--edge); bottom: var(--base) } #speed { font-size: 3.4rem; line-height: 1; letter-spacing: -.02em } #weight { font-size: 1.2rem } .warn { color: var(--amber) }
+#say, #stop { position: absolute; left: 50%; transform: translateX(-50%); width: min(90%, 34rem); text-align: center; text-wrap: balance } #say { top: 21%; font-size: clamp(1.2rem, 4.2vw, 1.8rem); opacity: 0 } #stop { top: 62%; font-size: 1.7rem; color: var(--amber) }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: none } button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px }
+#tools { position: fixed; right: max(12px, env(safe-area-inset-right)); top: calc(max(14px, env(safe-area-inset-top)) + 58px); display: grid; gap: 8px }
+#tools button { width: 44px; height: 44px; border-radius: 50%; background: rgb(20 26 18 / .42); padding: 10px } #tools button:hover { background: rgb(20 26 18 / .65) } #tools .on { color: var(--amber) } #tools .off .wave { display: none }
+svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+#pads { display: none } .touch #pads { display: block } .touch .keys { display: none }
+#steer { position: fixed; left: var(--edge); bottom: calc(var(--base) + 8px); width: min(44vw, 230px); height: 92px; border-radius: 46px; background: rgb(20 26 18 / .36); display: grid; place-items: center; touch-action: none }
+#knob { width: 72px; height: 72px; border-radius: 50%; background: rgb(255 255 255 / .82); pointer-events: none }
+#pedals { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(var(--base) + 8px); display: grid; grid-template-columns: 74px 74px; gap: 10px; align-items: end }
+#pedals button { background: rgb(20 26 18 / .45); border-radius: 18px; height: 74px; font-size: .85rem; line-height: 1.15 } #hand { grid-column: 1; grid-row: 1; height: 50px !important } #back { grid-column: 1; grid-row: 2 } #gas { grid-column: 2; grid-row: 1 / 3; height: 134px !important } #pedals .on { background: rgb(255 192 74 / .85); color: #1c2118 }
+.touch #float { max-width: 46vw }
+.touch .gauge { bottom: calc(var(--base) + 114px) } .touch #speed { font-size: 2.6rem }
+.title #hud, .title #tools, .title #pads { display: none }
+#intro { display: none; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; padding: 20px 20px calc(var(--base) + 5vh); text-align: center } .title #intro { display: flex }
+h1 { font-size: clamp(2.8rem, 12vw, 6.5rem); line-height: .95; font-weight: 800; letter-spacing: -.03em; text-wrap: balance } #intro p { max-width: 34rem; font-size: 1.05rem; text-wrap: balance } #intro .keys { max-width: 60rem; font-size: .85rem; font-weight: 500; opacity: .85 }
+#start { display: none; pointer-events: auto; background: var(--amber); color: #1c2118; font-size: 1.2rem; font-weight: 750; padding: 14px 44px; border-radius: 999px } #start:hover { background: #ffd078 } .ready #start { display: block } .ready #load { display: none }
+#load { width: 220px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .3); overflow: hidden } #bar { display: block; height: 100%; background: var(--amber); transform: scaleX(.05); transform-origin: left; transition: transform .3s }
+@media (max-height: 480px) { h1 { font-size: 2.8rem } .touch .gauge { bottom: auto; top: 74px } }

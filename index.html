@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Uptown Haul</title>
+<meta name="description" content="Entregue vacas e uma casa na cidade acima da sua cabeça, dentro de um cilindro que gira.">
+<meta name="theme-color" content="#20291c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.png">
+</head>
+<body class="title">
+<canvas id="view" aria-label="Jogo"></canvas>
+<div id="hud">
+  <div class="top left"><p id="goal"></p><p id="far" class="soft num"></p></div>
+  <div class="top right"><p id="money" class="num"></p><p id="cargo" class="soft"></p></div>
+  <div class="gauge"><p><span id="speed" class="num">0</span> km/h</p><p id="weight" class="num"></p><p id="float" class="soft"></p></div>
+  <p id="say" role="status"></p><p id="stop" hidden>Pare aqui</p>
+</div>
+<nav id="tools">
+  <button id="camera" aria-label="Trocar câmera"><svg viewBox="0 0 24 24"><path d="M4 8h4l1.5-2.5h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+  <button id="auto" aria-label="Piloto automático"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 14v6.5M10 11.5 3.8 10M14 11.5l6.2-1.5"/></svg></button>
+  <button id="respawn" aria-label="Recomeçar"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4h4"/></svg></button>
+  <button id="sound" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l4 3.5v-11L7 10z"/><path class="wave" d="M14.5 9.5a4 4 0 0 1 0 5M17 7a8 8 0 0 1 0 10"/></svg></button>
+</nav>
+<div id="pads">
+  <div id="steer"><span id="knob"></span></div>
+  <div id="pedals"><button id="hand">freio<br>de mão</button><button id="back">freio<br>ré</button><button id="gas">gás</button></div>
+</div>
+<main id="intro">
+  <h1>Uptown Haul</h1>
+  <p>A gravidade vem do giro. A favor dele você pesa o dobro. Contra ele, as vacas flutuam.</p>
+  <button id="start">Dirigir</button>
+  <div id="load"><span id="bar"></span></div>
+  <p class="keys">WASD ou setas: dirigir&ensp; Espaço: freio de mão&ensp; C: câmera&ensp; R: recomeçar&ensp; P: piloto automático&ensp; M: som</p>
+  <p id="fail" hidden></p>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

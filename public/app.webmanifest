@@ -1,0 +1,1 @@
+{ "name": "Uptown Haul", "short_name": "Uptown", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#20291c", "theme_color": "#20291c", "icons": [ { "src": "icon.png", "sizes": "512x512", "type": "image/png" }, { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" } ] }
